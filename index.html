@@ -21,36 +21,38 @@
         .slide {
             position: absolute;
             top: 0; left: 0;
-            width: 100%; height: 100vh;
+            width: 100%; height: 100dvh; /* Use dynamic viewport height */
             display: none;
             opacity: 0;
             transition: opacity 0.4s ease-in-out;
             background: white;
-            overflow-y: auto; /* Allow scroll on mobile if content too long */
+            overflow-y: auto; /* Enable vertical scroll */
+            -webkit-overflow-scrolling: touch;
         }
         .slide.active {
             display: flex;
+            flex-direction: column; /* Allow flow */
             opacity: 1;
             z-index: 10;
         }
         .split-layout {
             display: flex;
             width: 100%;
-            height: 100%;
-            flex-direction: column; /* Default mobile */
+            min-height: 100%; /* Allow content to expand */
+            flex-direction: column; 
         }
         @media (min-width: 768px) {
-            .split-layout { flex-direction: row; }
+            .split-layout { flex-direction: row; height: 100%; }
         }
         .split-content {
             flex: 1;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            padding: 2rem 1.5rem;
+            justify-content: flex-start; /* Better for scrollable content */
+            padding: 3rem 1.5rem 6rem 1.5rem; /* Extra bottom padding for nav */
         }
         @media (min-width: 768px) {
-            .split-content { padding: 4rem 10%; }
+            .split-content { padding: 4rem 10%; justify-content: center; }
         }
         .split-image {
             flex: 1;
